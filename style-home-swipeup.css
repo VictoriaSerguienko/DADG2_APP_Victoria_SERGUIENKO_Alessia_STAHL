@@ -16,10 +16,14 @@
     gap: 20px;
     position: relative;
     z-index: 1;
-    margin-top: -642px;
+    margin-top: calc(var(--home-card-top-offset) - var(--profile-height) - var(--home-profile-gap));
     border-radius: 24px 24px 0 0;
     border: 1px solid #FFFDEB;
     background: #EA4A1F;
+}
+
+.cardup p {
+    font-size: 14px;
 }
 
 .buttons {
