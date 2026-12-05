@@ -24,6 +24,7 @@
         'languages', 'interests', 'linkedin', 'instagram', 'portfolio'];
     const externalLinks = [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['portfolio', 'Portfolio']];
     const defaultColor = window.linkz.demoProfile.color;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
     let savedProfile = { ...window.linkz.demoProfile };
     let photoURL;
     let editorPhotoURL;
@@ -42,6 +43,7 @@
 
     function applyColor(color) {
         document.body.style.setProperty('--page-background', color);
+        themeColor.content = color;
     }
 
     function webLink(value) {

@@ -9,6 +9,7 @@ const reactions = profile.querySelector('.swipeoptions');
 const likeButton = reactions.querySelector('.profile-like');
 const dislikeButton = reactions.querySelector('.profile-dislike');
 const photo = profile.querySelector('.profile-photo');
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const refreshButton = profile.querySelector('.profile-refresh');
 const matchStatus = document.querySelector('.profile-match');
 const emptyState = document.querySelector('.profile-empty');
@@ -77,6 +78,7 @@ function displayProfile(nextProfile) {
     }
 
     document.body.style.setProperty('--home-background', activeProfile.color);
+    themeColor.content = activeProfile.color;
     photo.src = activeProfile.photo;
     profile.classList.toggle('has-cream-icons', Boolean(activeProfile.creamIcons));
     for (const field of profileFields) {
@@ -169,7 +171,7 @@ function startGesture(point, target) {
 }
 
 function reactionForSwipe(x) {
-    return x < 0 ? 'like' : 'dislike';
+    return x > 0 ? 'like' : 'dislike';
 }
 
 function trackGesture(gesture, point) {

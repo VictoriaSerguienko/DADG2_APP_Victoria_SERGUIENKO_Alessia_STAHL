@@ -52,8 +52,10 @@ body {
 }
 
 .home-index {
-    --profile-height: max(241px, calc(100dvh - var(--home-top-padding) - var(--home-profile-gap) - var(--home-tabbar-height)));
-    --home-swipe-top: clamp(52px, calc(var(--profile-height) - 310px), 230px);
+    --app-header-height: calc(var(--header-base-height) + var(--safe-top));
+    --app-nav-top: calc(var(--app-header-height) - 2px);
+    --profile-height: max(0px, calc(100dvh - var(--home-top-padding) - var(--home-profile-gap) - var(--home-tabbar-height)));
+    --home-photo-min-height: 104px;
     --home-color-duration: 380ms;
     background-image: none;
 }
@@ -66,6 +68,7 @@ body {
 .home-index .profil {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(var(--home-photo-min-height), 1fr) auto;
     height: auto;
     min-height: var(--profile-height);
     margin-bottom: 0;
@@ -74,16 +77,20 @@ body {
     user-select: none;
 }
 
+.home-index .profil:has(.is-expanded) {
+    --home-photo-min-height: 0px;
+}
+
 .profile-photo {
     position: absolute;
+    grid-area: 1 / 1;
     z-index: -1;
-    top: -15px;
+    top: 0;
     left: 50%;
     width: clamp(100%, 367px, calc(100% + 26px));
-    max-height: calc(100% + 15px);
-    aspect-ratio: 921 / 1500;
+    height: calc(100% + 16px);
     object-fit: cover;
-    object-position: center top;
+    object-position: center 30%;
     transform: translateX(-50%);
     pointer-events: none;
 }
@@ -91,6 +98,15 @@ body {
 .home-index .subheader {
     grid-area: 1 / 1;
     align-self: start;
+}
+
+.home-index .swipeoptions {
+    position: relative;
+    grid-area: 1 / 1;
+    align-self: end;
+    top: auto;
+    inset-inline: auto;
+    margin: 0 12px clamp(8px, 5dvh, 40px);
 }
 
 .nametag{
@@ -284,7 +300,6 @@ h1{
     align-self: end;
     min-width: 0;
     min-height: 0;
-    margin-top: calc(var(--home-swipe-top) + 72px);
     margin-inline: max(5%, calc((100% - clamp(314px, 80vw, 360px)) / 2));
     padding: var(--card-padding);
     overflow: clip;
@@ -297,6 +312,10 @@ h1{
         min-height var(--card-resize), border-radius var(--card-resize),
         box-shadow var(--card-resize),
         background-color var(--home-color-duration) ease-in-out;
+}
+
+.home-index .cardinfo {
+    grid-area: 2 / 1;
 }
 
 .cardinfo.is-expanded {
@@ -503,6 +522,108 @@ h1{
 .card-save:focus-visible {
     outline: 1px solid #FFFDEB;
     outline-offset: -1px;
+}
+
+@media (max-height: 640px), (max-width: 360px) {
+    .home-index {
+        --home-photo-min-height: 88px;
+        --home-about-lines: 3;
+    }
+
+    .home-index .nametag {
+        padding: 5px 12px 9px;
+    }
+
+    .home-index .nametag h2 {
+        font-size: 12px;
+    }
+
+    .home-index .swipeoptions {
+        margin: 0 4px 8px;
+    }
+
+    .home-index .swipeoptions img {
+        width: 44px;
+        height: 44px;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) {
+        --card-padding: 10px;
+        margin-inline: 0;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) h1 {
+        font-size: clamp(18px, 5.5vw, 24px);
+    }
+
+    .home-index .cardinfo:not(.is-expanded) .titlecard {
+        gap: 2px 8px;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) .apropos {
+        gap: 4px;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) .apropos p {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: var(--home-about-lines);
+        overflow: hidden;
+        font-size: 13px;
+    }
+
+    .home-index .card-open {
+        margin-top: 6px;
+    }
+}
+
+@media (max-height: 520px) {
+    .home-index {
+        --header-base-height: 58px;
+        --app-logo-height: 28px;
+        --home-about-lines: 2;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 460px) and (min-width: 500px) {
+    .home-index {
+        --app-max-width: 680px;
+        --header-base-height: 48px;
+        --app-logo-height: 24px;
+    }
+
+    .home-index .profil:not(:has(.is-expanded)) {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        grid-template-rows: minmax(var(--home-photo-min-height), 1fr);
+        gap: 10px;
+    }
+
+    .home-index .profil:not(:has(.is-expanded)) .profile-photo {
+        width: 100%;
+        height: 100%;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) {
+        grid-area: 1 / 2;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 320px) and (min-width: 500px) {
+    .home-index {
+        --header-base-height: 40px;
+        --app-logo-height: 20px;
+        --app-nav-height: 36px;
+        --nav-icon-size: 30px;
+        --home-about-lines: 1;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) {
+        --card-padding: 8px;
+    }
+
+    .home-index .cardinfo:not(.is-expanded) .titlecard {
+        min-height: 32px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
