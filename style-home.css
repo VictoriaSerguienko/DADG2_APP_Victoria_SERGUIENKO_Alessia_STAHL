@@ -226,7 +226,7 @@ body {
 .profile-match {
     position: fixed;
     z-index: 2;
-    inset-block: calc(var(--home-top-padding) + var(--home-profile-gap)) var(--home-tabbar-height);
+    inset-block: 0;
     inset-inline: max(12px, var(--safe-left), var(--safe-right));
     margin: auto;
     inline-size: fit-content;
