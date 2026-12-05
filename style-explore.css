@@ -11,11 +11,12 @@
 
 .header,
 .navigation{
-    background-color: #540817;
+    background-color: var(--page-background);
 }
 
 body {
-    background-color: #540817;
+    --page-background: #540817;
+    background-color: var(--page-background);
     max-width: 393px;
     margin: 0 auto;
     min-height: 100svh;
@@ -32,6 +33,34 @@ body {
     flex-direction: column;
     align-items: flex-end;
     gap: 24px;
+}
+
+.content [hidden] { display: none; }
+
+.explore-text-button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.explore-card { position: relative; }
+
+.explore-card-action {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    cursor: pointer;
+}
+
+.profiles .explore-card-action { border-radius: 8px; }
+
+.content button:focus-visible {
+    outline: 2px solid #FFFDEB;
+    outline-offset: -2px;
 }
 
 .topsection {
@@ -58,6 +87,43 @@ body {
     width: 48px;
 }
 
+.search input {
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+    padding-right: 10px;
+    border: 0;
+    border-radius: 0 8px 8px 0;
+    background: transparent;
+    color: #111;
+    font: 16px Inter, sans-serif;
+}
+
+.search :is(input, button):focus-visible {
+    outline: 2px solid var(--page-background);
+    outline-offset: -2px;
+}
+
+.explore-empty {
+    align-self: start;
+    padding-block: 4px;
+    line-height: 1.4;
+}
+
+.explore-active-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid rgb(185 205 241 / 65%);
+    border-radius: 8px;
+    color: #B9CDF1;
+}
+
+.explore-active-filters button { min-height: 32px; text-decoration: underline; }
+
 .topsection h1 {
     color: #FFFDEB;
 }
@@ -76,9 +142,7 @@ body {
 
 .accountsection {
     display: flex;
-    padding: 0 0 12px 12px;
     padding: 0 12px 12px 12px;
-    padding: 0px 12px 12px 12px;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
@@ -107,6 +171,8 @@ body {
     flex-shrink: 0;
     width: 55px;
     height: 55px;
+    outline: 3px solid var(--profile-card-color, transparent);
+    outline-offset: -3px;
 }
 
 .hobbiessection {
@@ -179,11 +245,25 @@ body {
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.35) 100%), url("./LINKZ/IMAGES/COOKING.jpg") lightgray 50% / cover no-repeat;
 }
 
-.hobbiessection a {
+.hobbiessection .explore-text-button {
     color: #FFF;
     text-align: right;
     text-decoration-line: underline;
     text-decoration-style: solid;
+}
+
+.hobbiescards[data-visible-count="1"],
+.hobbiescards[data-visible-count="2"] {
+    grid-template-rows: minmax(0, 1fr);
+}
+
+.hobbiescards[data-visible-count="1"] { grid-template-columns: minmax(0, 1fr); }
+
+.hobbiescards:is([data-visible-count="1"], [data-visible-count="2"]) .explore-card:not([hidden]) {
+    grid-area: auto;
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding: 8px;
 }
 
 .todosection {
@@ -232,4 +312,32 @@ body {
     border-radius: 8px;
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.49) 0%, rgba(0, 0, 0, 0.49) 100%), url("./LINKZ/IMAGES/ONLINE.jpg") lightgray 50% / cover no-repeat;
     flex-shrink: 0;
+}
+
+#explore-week { scroll-margin-top: 170px; }
+
+.explore-event-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid rgb(185 205 241 / 65%);
+    border-radius: 8px;
+}
+
+.explore-event-facts div { min-width: 0; padding: 8px 10px; }
+.explore-event-facts div + div { border-left: 1px solid rgb(185 205 241 / 45%); }
+.explore-event-facts dt { margin-bottom: 4px; color: #B9CDF1; font-weight: 600; }
+.explore-event-facts dd { line-height: 1.4; }
+
+.explore-event-response {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.explore-unavailable { max-width: 290px; text-align: center; }
+
+@media (max-width: 360px) {
+    .cardevents { padding-right: 26px; }
+    .readingcard, .crochetcard, .cookingcard { justify-content: flex-start; padding-inline: 8px; }
 }

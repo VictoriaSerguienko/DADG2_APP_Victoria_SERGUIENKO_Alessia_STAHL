@@ -3,6 +3,7 @@ const card = profile.querySelector('.cardinfo');
 const openButton = card.querySelector('.card-open');
 const closeButton = card.querySelector('.card-close');
 const saveButton = card.querySelector('.card-save');
+const saveStatus = card.querySelector('.card-save-status');
 const details = card.querySelector('#card-details');
 const reactions = profile.querySelector('.swipeoptions');
 const likeButton = reactions.querySelector('.profile-like');
@@ -12,89 +13,26 @@ const refreshButton = profile.querySelector('.profile-refresh');
 const matchStatus = document.querySelector('.profile-match');
 const emptyState = document.querySelector('.profile-empty');
 const restartButton = emptyState.querySelector('.profile-restart');
+const emptyTitle = emptyState.querySelector('h2');
+const scopes = Array.from(document.querySelectorAll('[data-discovery-scope]'));
+const filters = document.querySelector('#home-filters');
+const filterScope = filters.querySelector('form').elements.scope;
 const profileFields = Array.from(profile.querySelectorAll('[data-profile-field]'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const matchChance = 0.4;
+const profiles = window.linkz.profiles.map((candidate) => {
+    const { city, title } = window.linkz.matchDetails(candidate);
+    return {
+        ...candidate,
+        color: window.linkz.profileColor(candidate.photo),
+        scopeDetails: { city, fields: [window.linkz.fieldOf(title)] },
+        reaction: null,
+    };
+});
 
-const profiles = [
-    {
-        photo: photo.getAttribute('src'),
-        fields: Object.fromEntries(profileFields.map((field) => [field.dataset.profileField, field.textContent])),
-    },
-    {
-        photo: './LINKZ/IMAGES/PROFIL 1.jpg',
-        fields: {
-            name: 'Camille Laurent',
-            title: 'Graphiste',
-            age: '25 ans',
-            workplace: 'Atelier Traverse · Marseille',
-            about: 'Je crée des affiches et des identités visuelles pour des festivals et des lieux culturels. En ce moment, j’expérimente avec la risographie.',
-            languages: 'French · English · Spanish',
-            interests: 'Sérigraphie · Cinéma',
-            linkedin: '@camillelaurent.design',
-            instagram: '@camille.encre',
-        },
-    },
-    {
-        photo: './LINKZ/IMAGES/PROFIL 2.jpg',
-        fields: {
-            name: 'Nino Perez',
-            title: 'Monteur',
-            age: '26 ans',
-            workplace: 'Plan Séquence · Montpellier',
-            about: 'Je monte des clips et des documentaires courts. J’aime trouver le rythme d’une scène en travaillant d’abord avec les voix et les sons du tournage.',
-            languages: 'French · Spanish',
-            interests: 'Skate · Courts métrages',
-            linkedin: '@nino.perez.montage',
-            instagram: '@nino.coupe',
-        },
-    },
-    {
-        photo: './LINKZ/IMAGES/PROFIL 3.jpg',
-        darkPhoto: true,
-        fields: {
-            name: 'Inès Moreau',
-            title: 'DA',
-            age: '24 ans',
-            workplace: 'Studio Parallèle · Lyon',
-            about: 'Je conçois des éditoriaux et des campagnes photo pour des marques indépendantes. Je prépare les références visuelles et je dirige les prises de vue.',
-            languages: 'French · English',
-            interests: 'Édition · Photo argentique',
-            linkedin: '@ines.moreau.da',
-            instagram: '@ines.horscadre',
-        },
-    },
-    {
-        photo: './LINKZ/IMAGES/PROFIL 4.jpg',
-        fields: {
-            name: 'Sacha Vidal',
-            title: 'Perchiste',
-            age: '27 ans',
-            workplace: 'Écho Films · Toulouse',
-            about: 'Je travaille sur des tournages de fiction et de documentaire. Hors plateau, je collecte des sons de rue pour enrichir ma bibliothèque d’ambiances.',
-            languages: 'French · English · Spanish',
-            interests: 'Randonnée · Synthés',
-            linkedin: '@sacha.vidal.son',
-            instagram: '@sacha.ambiances',
-        },
-    },
-    {
-        photo: './LINKZ/IMAGES/PROFIL 5.jpg',
-        darkPhoto: true,
-        fields: {
-            name: 'Elliot Bernard',
-            title: 'Auteur',
-            age: '28 ans',
-            workplace: 'Les Nuits Papier · Paris',
-            about: 'J’écris des fictions audio et des textes pour la scène. Je prépare une série de portraits sonores sur les gens qui travaillent la nuit.',
-            languages: 'French · English',
-            interests: 'Podcasts · Jazz',
-            linkedin: '@elliot.bernard.auteur',
-            instagram: '@elliot.nuit',
-        },
-    },
-].map((candidate) => ({ ...candidate, saved: false, reaction: null }));
-
-let activeProfile = profiles[0];
+let activeProfile;
+let activeScope = 'all';
+let viewer = window.linkz.demoProfile;
 let changingProfile = false;
 let expanded = false;
 let homeScroll = 0;
@@ -132,14 +70,42 @@ function displayProfile(nextProfile) {
     activeProfile = nextProfile;
     profile.hidden = !activeProfile;
     emptyState.hidden = Boolean(activeProfile);
-    if (!activeProfile) return;
+    if (!activeProfile) {
+        emptyTitle.textContent = activeScope === 'all' ? 'Tu as vu tous les profils' : 'Aucun autre profil ne correspond à ce filtre';
+        restartButton.textContent = activeScope === 'all' ? 'Revoir les profils' : 'Voir tous les profils';
+        return;
+    }
 
+    document.body.style.setProperty('--home-background', activeProfile.color);
     photo.src = activeProfile.photo;
-    profile.classList.toggle('on-dark-photo', Boolean(activeProfile.darkPhoto));
+    profile.classList.toggle('has-cream-icons', Boolean(activeProfile.creamIcons));
     for (const field of profileFields) {
         field.textContent = activeProfile.fields[field.dataset.profileField] ?? '';
     }
-    saveButton.setAttribute('aria-pressed', String(activeProfile.saved));
+    saveStatus.textContent = '';
+    syncBookmark();
+}
+
+function nextAvailableProfile() {
+    return profiles.find((candidate) => candidate.reaction === null &&
+        window.linkz.matchesScope(candidate.scopeDetails, activeScope, viewer));
+}
+
+function selectScope(scope) {
+    if (changingProfile) return;
+    setExpanded(false);
+    resetProfileMotion();
+    activeScope = scope;
+    for (const option of scopes) {
+        option.setAttribute('aria-pressed', String(option.dataset.discoveryScope === scope));
+    }
+    displayProfile(nextAvailableProfile());
+}
+
+function syncBookmark() {
+    if (!activeProfile) return;
+    const saved = window.linkz.readNetwork().saved;
+    saveButton.setAttribute('aria-pressed', String(saved.some(({ id }) => id === activeProfile.photo)));
 }
 
 function resetProfileMotion() {
@@ -152,7 +118,7 @@ function reloadProfiles() {
 
     resetProfileMotion();
     for (const candidate of profiles) candidate.reaction = null;
-    displayProfile(profiles[0]);
+    displayProfile(nextAvailableProfile());
 }
 
 async function reactToProfile(reaction, direction = reaction === 'like' ? 1 : -1) {
@@ -161,20 +127,27 @@ async function reactToProfile(reaction, direction = reaction === 'like' ? 1 : -1
     changingProfile = true;
     activeProfile.reaction = reaction;
     reactions.dataset.activeReaction = reaction;
-    const liked = reaction === 'like';
+    const matched = reaction === 'like' && Math.random() < matchChance;
     const moveFocus = profile.contains(document.activeElement);
-    if (liked) matchStatus.textContent = 'It’s a match!';
+    if (matched) {
+        matchStatus.textContent = 'It’s a match!';
+        try {
+            window.linkz.recordMatch(window.linkz.matchDetails(activeProfile));
+        } catch {
+            matchStatus.textContent += ' Enregistrement indisponible.';
+        }
+    }
 
     const exit = reducedMotion.matches ? null : profile.animate([
         { transform: profile.style.transform || 'none', opacity: 1 },
         { transform: `translateX(${direction * 100}vw) rotate(${direction * 12}deg)`, opacity: 0 },
     ], { duration: 260, easing: 'ease-in', fill: 'forwards' });
-    const feedbackDuration = liked ? 1000 : reducedMotion.matches ? 150 : 0;
+    const feedbackDuration = matched ? 1000 : reducedMotion.matches ? 150 : 0;
     const feedback = feedbackDuration ? new Promise((resolve) => window.setTimeout(resolve, feedbackDuration)) : undefined;
     await Promise.all([exit?.finished, feedback]);
 
     resetProfileMotion();
-    displayProfile(profiles.find((candidate) => candidate.reaction === null));
+    displayProfile(nextAvailableProfile());
     exit?.cancel();
     matchStatus.textContent = '';
 
@@ -238,16 +211,44 @@ function finishGesture(gesture, point) {
 openButton.addEventListener('click', () => setExpanded(true, true));
 closeButton.addEventListener('click', () => setExpanded(false, true));
 saveButton.addEventListener('click', () => {
-    if (changingProfile) return;
-    activeProfile.saved = !activeProfile.saved;
-    saveButton.setAttribute('aria-pressed', String(activeProfile.saved));
+    if (changingProfile || !activeProfile) return;
+    const person = window.linkz.matchDetails(activeProfile);
+    const saved = window.linkz.readNetwork().saved;
+    const shouldSave = !saved.some(({ id }) => id === person.id);
+    try {
+        window.linkz.setSavedProfile(person, shouldSave);
+        saveStatus.textContent = '';
+        syncBookmark();
+    } catch {
+        saveStatus.textContent = 'Impossible de modifier tes favoris sur cet appareil.';
+    }
 });
 likeButton.addEventListener('click', () => reactToProfile('like'));
 dislikeButton.addEventListener('click', () => reactToProfile('dislike'));
 refreshButton.addEventListener('click', reloadProfiles);
 restartButton.addEventListener('click', () => {
-    reloadProfiles();
-    likeButton.focus({ preventScroll: true });
+    if (activeScope === 'all') reloadProfiles();
+    else selectScope('all');
+    if (activeProfile) likeButton.focus({ preventScroll: true });
+});
+
+for (const option of scopes) option.addEventListener('click', () => selectScope(option.dataset.discoveryScope));
+document.querySelector('#open-home-filters').addEventListener('click', () => {
+    if (changingProfile) return;
+    filters.returnValue = '';
+    filterScope.value = activeScope;
+    filters.showModal();
+});
+filters.addEventListener('close', () => {
+    if (filters.returnValue === 'apply') selectScope(filterScope.value);
+});
+
+window.linkz.loadProfile().then((stored) => {
+    if (!stored) return;
+    viewer = stored;
+    if (activeScope !== 'all') selectScope(activeScope);
+}).catch(() => {
+    // The demonstration profile supplies the initial field and city.
 });
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && expanded) setExpanded(false, true);
@@ -310,3 +311,7 @@ profile.addEventListener('click', (event) => {
     if (ignoreClick && event.detail !== 0) event.stopImmediatePropagation();
     ignoreClick = false;
 }, { capture: true });
+
+window.addEventListener('pageshow', syncBookmark);
+window.addEventListener('storage', syncBookmark);
+displayProfile(profiles[0]);

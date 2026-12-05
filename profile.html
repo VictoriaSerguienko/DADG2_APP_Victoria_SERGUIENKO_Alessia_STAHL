@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile · LINKZ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-account.css?v=3">
+    <script src="app-data.js?v=3" defer></script>
+    <script src="profile.js?v=3" defer></script>
+</head>
+<body class="self-profile-page">
+    <header class="header"><a class="header-home" href="./index.html" aria-label="Retour à l’accueil LINKZ"><img src="./LINKZ/LOGO/LOGO.svg" alt=""></a></header>
+
+    <main class="account-content self-profile-content">
+        <h1>Profile</h1>
+        <p class="account-status" id="profile-status" role="status" tabindex="-1"></p>
+
+        <section id="profile-preview" class="profile-preview" aria-labelledby="profile-name">
+            <div class="profile-preview-photo">
+                <img id="self-photo" src="./LINKZ/IMAGES/PROFIL 10.jpeg" alt="Photo de profil d’Éloïse Martin">
+                <h2 class="profile-name-tag" id="profile-name">Éloïse<br>Martin</h2>
+                <button id="edit-profile" class="profile-edit-icon" type="button" aria-label="Modifier mon profil" aria-controls="profile-editor" disabled>
+                    <!-- Google Material Icons, Mode Edit. -->
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                        <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                    </svg>
+                </button>
+                <button class="account-button" id="add-profile-photo" type="button" disabled hidden>Ajouter une photo</button>
+            </div>
+            <div class="profile-preview-details">
+                <div class="profile-identity">
+                    <p class="profile-job" id="profile-job">Designer textile</p>
+                    <p id="profile-age">26 ans</p>
+                </div>
+                <p id="profile-summary">Atelier Fil Rouge · Marseille</p>
+                <div id="profile-about"><h3>À propos</h3><p>Je dessine et sérigraphie des motifs à Marseille. En ce moment, je prépare une petite série de foulards à partir de chutes de coton. Je cherche des photographes et des illustrateurs pour une prochaine collaboration.</p></div>
+                <div id="profile-interests" hidden><h3>Centres d’intérêt</h3><ul class="profile-chips"></ul></div>
+                <div id="profile-languages" hidden><h3>Langues</h3><ul class="profile-chips"></ul></div>
+                <div id="profile-links" class="profile-links" hidden></div>
+            </div>
+        </section>
+
+        <form id="profile-editor" class="profile-editor" hidden>
+            <fieldset class="account-panel">
+                <legend>Apparence</legend>
+                <div class="profile-photo-controls">
+                    <div class="profile-editor-thumbnail"><img id="editor-photo" alt="Aperçu de la photo de profil" hidden></div>
+                    <div class="profile-photo-options">
+                        <label class="profile-photo-picker">
+                            <input id="profile-photo-file" name="photo" type="file" accept="image/*">
+                            <span class="account-button">Changer la photo</span>
+                        </label>
+                        <label class="attachment-remove" id="remove-photo-row" hidden><input name="removePhoto" type="checkbox"> Retirer la photo</label>
+                    </div>
+                </div>
+                <div class="profile-color-options" role="group" aria-label="Couleur du profil"></div>
+            </fieldset>
+
+            <fieldset class="account-panel">
+                <legend>Identité</legend>
+                <div class="input-pair">
+                    <label>Prénom <input name="firstName" autocomplete="given-name" maxlength="40" required></label>
+                    <label>Nom <input name="lastName" autocomplete="family-name" maxlength="60" required></label>
+                </div>
+                <div class="input-pair">
+                    <label>Âge <input name="age" type="number" min="1" max="120" inputmode="numeric"></label>
+                    <label>Ville <input name="city" autocomplete="address-level2" maxlength="80"></label>
+                </div>
+                <label>Métier <input name="job" autocomplete="organization-title" maxlength="80"></label>
+                <label>Organisation <input name="organization" autocomplete="organization" maxlength="80"></label>
+                <label>À propos <textarea name="about" rows="4" maxlength="1000"></textarea></label>
+                <label>Langues <input name="languages" maxlength="160"></label>
+                <label>Centres d’intérêt <input name="interests" maxlength="160"></label>
+            </fieldset>
+
+            <fieldset class="account-panel">
+                <legend>Réseaux et CV</legend>
+                <label>LinkedIn <input name="linkedin" type="url" inputmode="url" placeholder="https://…" maxlength="500"></label>
+                <label>Instagram <input name="instagram" type="url" inputmode="url" placeholder="https://…" maxlength="500"></label>
+                <label>Portfolio <input name="portfolio" type="url" inputmode="url" placeholder="https://…" maxlength="500"></label>
+                <label>CV au format PDF <input name="cv" type="file" accept="application/pdf,.pdf"></label>
+                <p class="attachment-name" id="current-cv" hidden></p>
+                <label class="attachment-remove" id="remove-cv-row" hidden><input name="removeCV" type="checkbox"> Retirer le CV actuel</label>
+            </fieldset>
+
+            <div class="profile-editor-actions">
+                <button class="account-button account-button-outline" id="cancel-profile" type="button">Annuler</button>
+                <button class="account-button" type="submit">Enregistrer</button>
+            </div>
+        </form>
+    </main>
+    <nav class="tabbar" aria-label="Navigation principale">
+        <svg class="tabbar-filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+                <filter id="tabbar-current-icon">
+                    <feFlood/>
+                    <feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+            </defs>
+        </svg>
+        <a class="tabbarbutton" href="./index.html">
+            <img src="./LINKZ/ICONES/home.svg" alt="">
+            <span>Home</span>
+        </a>
+        <a class="tabbarbutton" href="./explore.html">
+            <img src="./LINKZ/ICONES/explore.svg" alt="">
+            <span>Explore</span>
+        </a>
+        <a class="tabbarbutton" href="./network.html">
+            <img src="./LINKZ/ICONES/like.svg" alt="">
+            <span>Network</span>
+        </a>
+        <a class="tabbarbutton" href="./profile.html" aria-current="page">
+            <img src="./LINKZ/ICONES/profile.svg" alt="">
+            <span>Profile</span>
+        </a>
+    </nav>
+</body>
+</html>

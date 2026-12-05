@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network · LINKZ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style-account.css?v=2">
+    <script src="app-data.js" defer></script>
+    <script src="network.js" defer></script>
+</head>
+<body class="network-page">
+    <header class="header"><a class="header-home" href="./index.html" aria-label="Retour à l’accueil LINKZ"><img src="./LINKZ/LOGO/LOGO.svg" alt=""></a></header>
+
+    <main class="account-content">
+        <h1>Network</h1>
+        <div class="network-filters" role="group" aria-label="Afficher dans Network">
+            <button type="button" data-network-view="matches" aria-controls="matches" aria-pressed="true">Matchs</button>
+            <button type="button" data-network-view="likes" aria-controls="likes" aria-pressed="false">Likes reçus</button>
+            <button type="button" data-network-view="chats" aria-controls="chats" aria-pressed="false">Chats</button>
+            <button type="button" data-network-view="saved" aria-controls="saved" aria-pressed="false">Favoris</button>
+        </div>
+        <p class="account-status" id="network-status" role="status"></p>
+
+        <section id="matches" aria-label="Matchs">
+            <ul class="network-grid" id="match-list"></ul>
+        </section>
+        <section id="likes" aria-label="Likes reçus" hidden>
+            <ul class="network-grid" id="like-list"></ul>
+        </section>
+        <section id="chats" aria-label="Chats" hidden>
+            <ul class="network-chats" id="chat-list"></ul>
+        </section>
+        <section id="saved" aria-label="Profils enregistrés" hidden>
+            <ul class="network-grid" id="saved-list"></ul>
+        </section>
+
+        <section class="account-panel thread" id="thread" aria-labelledby="thread-name" hidden>
+            <button class="account-button account-button-outline thread-back" type="button">← Retour</button>
+            <div class="thread-contact">
+                <h2 id="thread-name" tabindex="-1"></h2>
+                <button class="account-button account-button-outline" id="thread-profile" type="button" aria-haspopup="dialog">Voir le profil</button>
+            </div>
+            <ol class="thread-messages" id="thread-messages" aria-live="polite"></ol>
+            <p class="thread-empty" id="thread-empty">Aucun message pour le moment.</p>
+            <form class="thread-form">
+                <label for="chat-message">Message</label>
+                <div class="thread-compose">
+                    <input id="chat-message" name="message" type="text" placeholder="Écris un message…" maxlength="1000" required>
+                    <button class="account-button" type="submit">Envoyer</button>
+                </div>
+                <p class="thread-local-note">Cette conversation reste sur cet appareil.</p>
+            </form>
+        </section>
+    </main>
+
+    <template id="network-person">
+        <li class="network-person">
+            <button class="network-card-preview" type="button" aria-haspopup="dialog"></button>
+            <div class="network-portrait"></div>
+            <h2></h2>
+            <p class="network-person-role"></p>
+            <p class="network-person-meta"></p>
+            <div class="network-person-actions"></div>
+        </li>
+    </template>
+
+    <dialog class="discovery-dialog discovery-sheet profile-color-dialog" id="network-profile" aria-labelledby="network-profile-name">
+        <div class="discovery-dialog-content">
+            <div class="discovery-dialog-top">
+                <h2 id="network-profile-name"></h2>
+                <form method="dialog">
+                    <button class="discovery-icon-button discovery-close" aria-label="Fermer la fiche"><img src="./LINKZ/ICONES/cross.svg" alt=""></button>
+                </form>
+            </div>
+            <div class="discovery-detail-content">
+                <div class="discovery-detail-cover">
+                    <img class="discovery-detail-photo" id="network-profile-photo" alt="">
+                    <p id="network-profile-meta"></p>
+                </div>
+                <section class="discovery-detail-section" id="network-profile-about">
+                    <h3>À propos</h3>
+                    <p></p>
+                </section>
+                <section class="discovery-detail-section" id="network-profile-interests">
+                    <h3>Centres d’intérêt</h3>
+                    <ul class="discovery-interest-tags"></ul>
+                </section>
+                <section class="discovery-detail-section" id="network-profile-languages">
+                    <h3>Langues</h3>
+                    <p></p>
+                </section>
+            </div>
+        </div>
+    </dialog>
+    <nav class="tabbar" aria-label="Navigation principale">
+        <svg class="tabbar-filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+                <filter id="tabbar-current-icon">
+                    <feFlood/>
+                    <feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+            </defs>
+        </svg>
+        <a class="tabbarbutton" href="./index.html">
+            <img src="./LINKZ/ICONES/home.svg" alt="">
+            <span>Home</span>
+        </a>
+        <a class="tabbarbutton" href="./explore.html">
+            <img src="./LINKZ/ICONES/explore.svg" alt="">
+            <span>Explore</span>
+        </a>
+        <a class="tabbarbutton" href="./network.html" aria-current="page">
+            <img src="./LINKZ/ICONES/like.svg" alt="">
+            <span>Network</span>
+        </a>
+        <a class="tabbarbutton" href="./profile.html">
+            <img src="./LINKZ/ICONES/profile.svg" alt="">
+            <span>Profile</span>
+        </a>
+    </nav>
+</body>
+</html>

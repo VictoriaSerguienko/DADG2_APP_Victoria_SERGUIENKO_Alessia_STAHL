@@ -3,22 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home · LINKZ</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style-home.css">
+    <script src="app-data.js" defer></script>
     <script src="home.js" defer></script>
 </head>
 <body class="home-index">
     <div class="header">
-        <img src="./LINKZ/LOGO/LOGO.svg" alt="">
+        <a class="header-home" href="./index.html" aria-label="Retour à l’accueil LINKZ"><img src="./LINKZ/LOGO/LOGO.svg" alt=""></a>
     </div>
     
-    <div class="navigation">
-        <img src="./LINKZ/ICONES/filters.svg" alt="" height="40px">
+    <div class="navigation discovery-nav">
+        <button id="open-home-filters" class="discovery-icon-button" type="button" aria-label="Filtres Home" aria-haspopup="dialog">
+            <img src="./LINKZ/ICONES/filters.svg" alt="">
+        </button>
         <div class="options">
-            <a href="">In my field</a>
-            <a href="">Nearby</a>
-            <a href="">See all</a>
+            <button type="button" data-discovery-scope="field" aria-pressed="false">In my field</button>
+            <button type="button" data-discovery-scope="nearby" aria-pressed="false">Nearby</button>
+            <button type="button" data-discovery-scope="all" aria-pressed="true">See all</button>
         </div>
     </div>
     <svg class="profile-icon-filters" width="0" height="0" aria-hidden="true" focusable="false">
@@ -27,8 +30,8 @@
                 <feFlood class="profile-cream-flood"/>
                 <feComposite in2="SourceAlpha" operator="in"/>
             </filter>
-            <filter id="profile-icon-orange">
-                <feFlood class="profile-orange-flood"/>
+            <filter id="profile-icon-accent">
+                <feFlood class="profile-accent-flood"/>
                 <feComposite in2="SourceAlpha" operator="in"/>
             </filter>
         </defs>
@@ -40,7 +43,7 @@
                 <img src="./LINKZ/ICONES/refresh.svg" alt="">
             </button>
             <div class="nametag">
-                <h2 data-profile-field="name" aria-live="polite">Josephine Marchand</h2>
+                <h2 aria-live="polite" aria-atomic="true"><span data-profile-field="firstName">Josephine</span> <span data-profile-field="lastName">Marchand</span></h2>
             </div>
             <div id="fakecontent"></div>
         </div>
@@ -75,6 +78,7 @@
                 </div>
                 <p data-profile-field="workplace">Studio Sillage · Nice</p>
             </div>
+            <p class="card-save-status" role="status"></p>
             <div class="card-body">
                 <div class="apropos">
                     <h2>À propos</h2>
@@ -119,23 +123,47 @@
         <button class="profile-restart" type="button">Revoir les profils</button>
     </section>
 
-    <div class="tabbar">
-        <div class="tabbarbutton">
+    <dialog class="discovery-dialog discovery-sheet" id="home-filters" aria-labelledby="home-filters-title">
+        <form method="dialog" class="discovery-dialog-content">
+            <div class="discovery-dialog-top">
+                <h2 id="home-filters-title">Filters</h2>
+                <button class="discovery-icon-button discovery-close" value="cancel" aria-label="Fermer les filtres"><img src="./LINKZ/ICONES/cross.svg" alt=""></button>
+            </div>
+            <fieldset class="discovery-filter-options">
+                <legend>Discover</legend>
+                <label><input type="radio" name="scope" value="all" checked> Everywhere</label>
+                <label><input type="radio" name="scope" value="field"> In my field</label>
+                <label><input type="radio" name="scope" value="nearby"> Nearby</label>
+            </fieldset>
+            <button class="discovery-dialog-button" value="apply">Apply filters</button>
+        </form>
+    </dialog>
+
+    <nav class="tabbar" aria-label="Navigation principale">
+        <svg class="tabbar-filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+                <filter id="tabbar-current-icon">
+                    <feFlood/>
+                    <feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+            </defs>
+        </svg>
+        <a class="tabbarbutton" href="./index.html" aria-current="page">
             <img src="./LINKZ/ICONES/home.svg" alt="">
-            <p>Home</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Home</span>
+        </a>
+        <a class="tabbarbutton" href="./explore.html">
             <img src="./LINKZ/ICONES/explore.svg" alt="">
-            <p>Explore</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Explore</span>
+        </a>
+        <a class="tabbarbutton" href="./network.html">
             <img src="./LINKZ/ICONES/like.svg" alt="">
-            <p>Network</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Network</span>
+        </a>
+        <a class="tabbarbutton" href="./profile.html">
             <img src="./LINKZ/ICONES/profile.svg" alt="">
-            <p>Profile</p>
-        </div>
-    </div>
+            <span>Profile</span>
+        </a>
+    </nav>
 </body>
 </html>

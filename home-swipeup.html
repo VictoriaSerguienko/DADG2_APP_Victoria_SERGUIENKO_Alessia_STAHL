@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Home · LINKZ</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="style-home.css">
     <link rel="stylesheet" href="style-home-swipeup.css">
 </head>
 <body>
     <div class="header">
-        <img src="./LINKZ/LOGO/LOGO.svg" alt="">
+        <a class="header-home" href="./index.html" aria-label="Retour à l’accueil LINKZ"><img src="./LINKZ/LOGO/LOGO.svg" alt=""></a>
     </div>
     
     <div class="navigation">
@@ -72,23 +72,31 @@
             </div>
         </div>
 
-    <div class="tabbar">
-        <div class="tabbarbutton">
+    <nav class="tabbar" aria-label="Navigation principale">
+        <svg class="tabbar-filters" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+                <filter id="tabbar-current-icon">
+                    <feFlood/>
+                    <feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+            </defs>
+        </svg>
+        <a class="tabbarbutton" href="./index.html" aria-current="page">
             <img src="./LINKZ/ICONES/home.svg" alt="">
-            <p>Home</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Home</span>
+        </a>
+        <a class="tabbarbutton" href="./explore.html">
             <img src="./LINKZ/ICONES/explore.svg" alt="">
-            <p>Explore</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Explore</span>
+        </a>
+        <a class="tabbarbutton" href="./network.html">
             <img src="./LINKZ/ICONES/like.svg" alt="">
-            <p>Network</p>
-        </div>
-        <div class="tabbarbutton">
+            <span>Network</span>
+        </a>
+        <a class="tabbarbutton" href="./profile.html">
             <img src="./LINKZ/ICONES/profile.svg" alt="">
-            <p>Profile</p>
-        </div>
-    </div>
+            <span>Profile</span>
+        </a>
+    </nav>
 </body>
 </html>

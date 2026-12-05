@@ -10,7 +10,7 @@
 
 .header,
 .navigation{
-    background-color: #EA4A1F;
+    background-color: var(--home-background);
 }
 
 html:has(> .home-index) {
@@ -52,7 +52,13 @@ body {
 
 .home-index {
     --profile-height: max(241px, calc(100dvh - var(--home-top-padding) - var(--home-profile-gap) - var(--home-tabbar-height)));
+    --home-color-duration: 380ms;
     background-image: none;
+}
+
+.home-index,
+.home-index :is(.header, .navigation, .nametag, .profile-match) {
+    transition: background-color var(--home-color-duration) ease-in-out;
 }
 
 .home-index .profil {
@@ -93,7 +99,24 @@ body {
     justify-content: center;
     padding: 8px 24px 20px;
     border-radius: 0 0 24px 24px;
-    background: #EA4A1F;
+    background: var(--home-background);
+}
+
+.home-index .nametag {
+    width: max-content;
+    min-width: 116px;
+    max-width: calc(100% - 88px);
+    padding: 8px 16px 14px;
+}
+
+.home-index .nametag h2 {
+    max-width: 100%;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.home-index .nametag h2 span {
+    display: block;
 }
 
 .subheader{
@@ -135,8 +158,9 @@ body {
     flood-color: var(--home-cream);
 }
 
-.profile-orange-flood {
+.profile-accent-flood {
     flood-color: var(--home-background);
+    transition: flood-color var(--home-color-duration) ease-in-out;
 }
 
 .swipeoptions{
@@ -165,15 +189,20 @@ body {
     border-radius: 50%;
 }
 
-.on-dark-photo :is(.swipeoptions, .profile-refresh) img {
-    filter: url(#profile-icon-cream);
+.profil.has-cream-icons {
+    --profile-icon-filter: url(#profile-icon-cream) drop-shadow(0 0 1px #111);
+    --profile-icon-outline: var(--home-cream);
+}
+
+:is(.swipeoptions, .profile-refresh) img {
+    filter: var(--profile-icon-filter, none);
 }
 
 .swipeoptions[data-active-reaction="like"] .profile-like img,
 .swipeoptions[data-active-reaction="dislike"] .profile-dislike img,
 .swipeoptions:not([data-active-reaction]) button:active img,
 .profile-refresh:active img {
-    filter: url(#profile-icon-orange);
+    filter: url(#profile-icon-accent) drop-shadow(0 0 1px var(--profile-icon-outline, #111));
 }
 
 .profile-match {
@@ -185,7 +214,7 @@ body {
     padding: 20px 24px;
     border: 1px solid #FFFDEB;
     border-radius: 24px;
-    background: #EA4A1F;
+    background: var(--home-background);
     color: var(--home-heading-color);
     font: 24px "Boldonse", sans-serif;
     text-align: center;
@@ -236,6 +265,7 @@ h1{
 
 .titlecard{
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 12px;
 }
@@ -258,12 +288,13 @@ h1{
     overflow: clip;
     border-radius: 20px 20px 0 0;
     box-shadow: inset 0 0 0 1px transparent;
-    background: #EA4A1F;
+    background: var(--home-background);
     user-select: none;
     transition:
         margin-inline var(--card-resize), padding var(--card-resize),
         min-height var(--card-resize), border-radius var(--card-resize),
-        box-shadow var(--card-resize);
+        box-shadow var(--card-resize),
+        background-color var(--home-color-duration) ease-in-out;
 }
 
 .cardinfo.is-expanded {
@@ -331,6 +362,13 @@ h1{
 .card-save[aria-pressed="true"] .card-save-fill {
     opacity: 1;
 }
+
+.cardinfo > .card-save-status {
+    margin-top: 6px;
+    opacity: 1;
+}
+
+.card-save-status:empty { display: none; }
 
 .is-expanded .card-close {
     opacity: 1;
@@ -465,6 +503,10 @@ h1{
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .home-index {
+        --home-color-duration: 0ms;
+    }
+
     .cardinfo {
         --card-duration: 0ms;
     }
@@ -492,13 +534,6 @@ h1{
     flex-direction: column;
     align-items: center;
     gap: 4px;
-}
-
-.tabbarbutton p {
-    color: black;
-    text-align: center;
-    font-size: 10px;
-    font-weight: 400;
 }
 
 .tabbarbutton img {
