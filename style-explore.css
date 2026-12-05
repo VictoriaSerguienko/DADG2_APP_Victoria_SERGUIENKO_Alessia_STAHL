@@ -17,11 +17,12 @@
 body {
     --page-background: #540817;
     background-color: var(--page-background);
-    max-width: 393px;
+    max-width: var(--app-max-width);
     margin: 0 auto;
     min-height: 100svh;
-    padding-top: 110px;
-    padding-bottom: 89px;
+    padding-top: calc(var(--app-nav-top) + var(--app-nav-height));
+    padding-bottom: var(--app-tabbar-height);
+    padding-inline: var(--safe-left) var(--safe-right);
     color: #FFFDEB;
     font-family: "Inter", sans-serif;
     font-size: 12px;
@@ -76,7 +77,7 @@ body {
     display: flex;
     height: 42px;
     align-items: flex-start;
-    margin-top: 50px;
+    margin-top: 2px;
     align-self: stretch;
     border-radius: 8px;
     background: #FFFDEB;
@@ -132,10 +133,10 @@ body {
     border-radius: 8px;
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.52) 0%, rgba(0, 0, 0, 0.52) 100%), url("./LINKZ/IMAGES/EVENT.jpg") lightgray 50% / cover no-repeat;
     display: flex;
-    height: 180px;
-    padding: 127px 114px 6px 14px;
-    justify-content: center;
-    align-items: center;
+    min-height: clamp(132px, 34dvh, 180px);
+    padding: 10px clamp(16px, 24vw, 100px) 8px 14px;
+    justify-content: flex-start;
+    align-items: flex-end;
     gap: 10px;
     align-self: stretch;
 }
@@ -154,6 +155,7 @@ body {
     align-items: center;
     gap: 32px;
     align-self: stretch;
+    min-width: 0;
     overflow-x: auto;
 }
 
@@ -204,10 +206,10 @@ body {
 
 .readingcard {
     display: flex;
-    padding: 179px 86px 6px 8px;
+    padding: 8px;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
+    align-items: flex-start;
     gap: 10px;
     align-self: stretch;
     grid-row: 1 / span 2;
@@ -219,9 +221,9 @@ body {
 
 .crochetcard {
     display: flex;
-    padding: 68px 98px 1px 9px;
-    justify-content: center;
-    align-items: center;
+    padding: 8px;
+    justify-content: flex-start;
+    align-items: flex-end;
     gap: 10px;
     align-self: stretch;
     grid-row: 1 / span 1;
@@ -233,9 +235,9 @@ body {
 
 .cookingcard {
     display: flex;
-    padding: 74px 102px 3px 9px;
-    justify-content: center;
-    align-items: center;
+    padding: 8px;
+    justify-content: flex-start;
+    align-items: flex-end;
     gap: 10px;
     align-self: stretch;
     grid-row: 2 / span 1;
@@ -281,6 +283,7 @@ body {
     align-items: center;
     gap: 16px;
     align-self: stretch;
+    min-width: 0;
     overflow-x: auto;
 }
 
@@ -290,8 +293,8 @@ body {
 
 .coffecard {
     display: flex;
-    width: 275px;
-    height: 179px;
+    width: min(275px, 100%);
+    min-height: clamp(136px, 32dvh, 179px);
     padding: 13px 11px;
     flex-direction: column;
     justify-content: flex-end;
@@ -303,8 +306,8 @@ body {
 
 .onlinecard {
     display: flex;
-    width: 275px;
-    height: 179px;
+    width: min(275px, 100%);
+    min-height: clamp(136px, 32dvh, 179px);
     padding: 13px 11px;
     flex-direction: column;
     justify-content: flex-end;
@@ -314,7 +317,7 @@ body {
     flex-shrink: 0;
 }
 
-#explore-week { scroll-margin-top: 170px; }
+#explore-week { scroll-margin-top: 12px; }
 
 .explore-event-facts {
     display: grid;
@@ -339,5 +342,4 @@ body {
 
 @media (max-width: 360px) {
     .cardevents { padding-right: 26px; }
-    .readingcard, .crochetcard, .cookingcard { justify-content: flex-start; padding-inline: 8px; }
 }

@@ -22,21 +22,22 @@ body {
     --home-heading-color: #B9CDF1;
     --home-background: #EA4A1F;
     --home-cream: #FFFDEB;
-    --home-top-padding: 110px;
-    --home-profile-gap: 48px;
-    --home-tabbar-height: 89px;
+    --home-top-padding: var(--app-nav-top);
+    --home-profile-gap: var(--app-nav-height);
+    --home-tabbar-height: var(--app-tabbar-height);
     --home-card-top-offset: 3px;
     --profile-height: 605px;
     background-color: var(--home-background);
     background-image: url("./LINKZ/IMAGES/IMAGE_PROFILE.jpg");
-    background-position: center 143px;
-    background-size: 367px auto;
+    background-position: center calc(var(--home-top-padding) + var(--home-profile-gap) - 15px);
+    background-size: min(367px, 100vw) auto;
     background-repeat: no-repeat;
-    max-width: 393px;
+    max-width: var(--app-max-width);
     margin: 0 auto;
     min-height: 100svh;
     padding-top: var(--home-top-padding);
     padding-bottom: var(--home-tabbar-height);
+    padding-inline: var(--safe-left) var(--safe-right);
     color: #FFFDEB;
     font-family: "Inter", sans-serif;
     font-size: 12px;
@@ -52,6 +53,7 @@ body {
 
 .home-index {
     --profile-height: max(241px, calc(100dvh - var(--home-top-padding) - var(--home-profile-gap) - var(--home-tabbar-height)));
+    --home-swipe-top: clamp(52px, calc(var(--profile-height) - 310px), 230px);
     --home-color-duration: 380ms;
     background-image: none;
 }
@@ -77,7 +79,7 @@ body {
     z-index: -1;
     top: -15px;
     left: 50%;
-    width: min(367px, calc(100% + 26px));
+    width: clamp(100%, 367px, calc(100% + 26px));
     max-height: calc(100% + 15px);
     aspect-ratio: 921 / 1500;
     object-fit: cover;
@@ -169,7 +171,7 @@ body {
     align-items: center;
 
     position: absolute;
-    top: 230px;
+    top: var(--home-swipe-top, 230px);
     left: 12px;
     right: 12px;
     transition: opacity 260ms ease;
@@ -282,8 +284,8 @@ h1{
     align-self: end;
     min-width: 0;
     min-height: 0;
-    margin-top: var(--home-card-top-offset);
-    margin-inline: max(5%, calc((100% - 314px) / 2));
+    margin-top: calc(var(--home-swipe-top) + 72px);
+    margin-inline: max(5%, calc((100% - clamp(314px, 80vw, 360px)) / 2));
     padding: var(--card-padding);
     overflow: clip;
     border-radius: 20px 20px 0 0;
@@ -301,6 +303,7 @@ h1{
     --card-ease: cubic-bezier(0.22, 0.75, 0.25, 1);
     --card-padding: 25px;
     min-height: calc(var(--profile-height) - var(--home-card-top-offset));
+    margin-top: var(--home-card-top-offset);
     margin-inline: -13px;
     padding-bottom: 17px;
     border-radius: 24px 24px 0 0;
@@ -514,31 +517,5 @@ h1{
     .swipeoptions {
         transition-duration: 0ms;
     }
-}
-
-.tabbar {
-    bottom: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    width: 100%;
-    height: var(--home-tabbar-height);
-    padding: 8px 24px;
-    background: var(--home-cream);
-}
-
-.tabbarbutton {
-    display: flex;
-    width: 54px;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-}
-
-.tabbarbutton img {
-    width: 58px;
-    height: 58px;
-    object-fit: contain;
 }
 

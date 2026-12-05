@@ -2,6 +2,50 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Boldonse&family=Inter:opsz,wght@14..32,100..900&display=swap');
 
+:root {
+    --app-max-width: 480px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --header-base-height: 112px;
+    --app-header-height: calc(var(--header-base-height) + var(--safe-top));
+    --app-nav-top: calc(var(--app-header-height) - 2px);
+    --app-nav-height: 48px;
+    --app-logo-height: 40px;
+    --nav-icon-size: 40px;
+    --tabbar-base-height: 89px;
+    --app-tabbar-height: calc(var(--tabbar-base-height) + var(--safe-bottom));
+    --tab-icon-size: clamp(40px, 14.8vw, 58px);
+    scroll-padding-block: calc(var(--app-nav-top) + var(--app-nav-height)) var(--app-tabbar-height);
+}
+
+@media (min-width: 600px) and (hover: hover) {
+    :root { --app-max-width: 393px; }
+}
+
+@media (max-height: 620px) {
+    :root {
+        --header-base-height: 76px;
+        --app-nav-height: 44px;
+        --app-logo-height: 32px;
+        --nav-icon-size: 36px;
+        --tabbar-base-height: 72px;
+        --tab-icon-size: 44px;
+    }
+}
+
+@media (max-height: 460px) {
+    :root {
+        --header-base-height: 58px;
+        --app-nav-height: 40px;
+        --app-logo-height: 28px;
+        --nav-icon-size: 32px;
+        --tabbar-base-height: 59px;
+        --tab-icon-size: 36px;
+    }
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -14,7 +58,7 @@
     position: fixed;
     left: 0;
     right: 0;
-    max-width: 393px;
+    max-width: var(--app-max-width);
     margin: auto;
     z-index: 1;
 }
@@ -24,12 +68,12 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    height: 112px;
-    padding: 0px 0px 12px;
+    height: var(--app-header-height);
+    padding: 0 var(--safe-right) 12px var(--safe-left);
 }
 
 .header img {
-    height: 40px;
+    height: var(--app-logo-height);
     display: block;
 }
 
@@ -47,25 +91,26 @@ body {
 }
 
 .navigation{
-   padding-left: 16px;
-   padding-right: 16px;
+   top: var(--app-nav-top);
+   padding-left: max(12px, var(--safe-left));
+   padding-right: max(12px, var(--safe-right));
    display: flex;
    justify-content: space-between;
    align-items: center;
-   height: 48px;
+   height: var(--app-nav-height);
    padding-bottom: 4px;
 }
 
 .navigation img {
-    width: 40px;
-    height: 40px;
+    width: var(--nav-icon-size);
+    height: var(--nav-icon-size);
 }
 
 .options{
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 24px;
+    gap: clamp(8px, 6vw, 24px);
 }
 
 .discovery-nav button,
@@ -79,6 +124,9 @@ body {
 }
 
 .discovery-nav button { transition: color 180ms ease, transform 180ms ease; }
+.discovery-nav .options button { min-height: min(44px, calc(var(--app-nav-height) - 4px)); }
+.discovery-nav > .discovery-icon-button { min-width: 40px; }
+.discovery-nav > .discovery-icon-button img { margin-inline: auto; }
 .discovery-nav button:active { transform: scale(.96); }
 .discovery-nav [aria-pressed="true"]:not([data-discovery-scope="all"]) { color: #B9CDF1; }
 .discovery-icon-button img { display: block; }
@@ -108,6 +156,7 @@ h2{
     font-style: normal;
     font-weight: 400;
     line-height: normal;
+    overflow-wrap: anywhere;
 }
 
 h1{
@@ -115,25 +164,26 @@ h1{
     font-family: "Boldonse", sans-serif;
     font-size: 29px;
     font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 .tabbar {
     --tabbar-active-color: var(--home-background, var(--page-background, #1F35A0));
     bottom: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    place-items: center;
 
     width: 100%;
-    height: 89px;
-    padding: 8px 24px;
+    height: var(--app-tabbar-height);
+    padding: 4px max(8px, var(--safe-right)) calc(4px + var(--safe-bottom)) max(8px, var(--safe-left));
     background: #FFFDEB;
 }
 
 .tabbarbutton {
     position: relative;
     display: flex;
-    width: 54px;
+    width: min(100%, 64px);
     flex-direction: column;
     align-items: center;
     gap: 4px;
@@ -164,8 +214,8 @@ h1{
     position: absolute;
     top: 0;
     left: 50%;
-    width: 58px;
-    height: 58px;
+    width: var(--tab-icon-size);
+    height: var(--tab-icon-size);
     transform: translateX(-50%);
     background: var(--tabbar-icon-fill) center / contain no-repeat;
     pointer-events: none;
@@ -183,8 +233,8 @@ h1{
 
 .tabbarbutton img {
     position: relative;
-    width: 58px;
-    height: 58px;
+    width: var(--tab-icon-size);
+    height: var(--tab-icon-size);
     object-fit: contain;
 }
 
@@ -195,7 +245,8 @@ h1{
 
 .discovery-dialog {
     width: min(361px, calc(100% - 32px));
-    max-height: calc(100dvh - 32px);
+    max-width: calc(100% - var(--safe-left) - var(--safe-right));
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 24px);
     margin: auto;
     padding: 16px;
     border: 1px solid #FFFDEB;
@@ -328,11 +379,11 @@ h1{
 @media (max-width: 500px) {
     .discovery-sheet {
         inset: auto 0 0;
-        width: min(100%, 393px);
-        max-width: none;
+        width: min(100%, var(--app-max-width));
+        max-height: calc(100dvh - var(--safe-top) - 12px);
         margin: 0 auto;
         border-radius: 24px 24px 0 0;
-        padding-bottom: max(16px, env(safe-area-inset-bottom));
+        padding-bottom: calc(16px + var(--safe-bottom));
     }
 }
 

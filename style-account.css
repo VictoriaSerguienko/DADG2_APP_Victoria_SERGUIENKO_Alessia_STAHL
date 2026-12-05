@@ -8,17 +8,19 @@
 
 .network-page,
 .self-profile-page {
-    max-width: 393px;
+    max-width: var(--app-max-width);
     min-height: 100svh;
     margin: 0 auto;
+    padding-inline: var(--safe-left) var(--safe-right);
     background: var(--page-background);
     font-size: 14px;
 }
 
 .account-content {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding: 126px 16px 114px;
+    padding: calc(var(--app-header-height) + 14px) 16px calc(var(--app-tabbar-height) + 25px);
 }
 
 body:is(.network-page, .self-profile-page) .header {
@@ -37,6 +39,8 @@ body:is(.network-page, .self-profile-page) .tabbar {
 
 .account-content h1 { color: var(--account-cream); }
 .network-page h1 { color: var(--account-blue); }
+.network-page .account-content > h1,
+.self-profile-content > h1 { text-align: center; }
 .account-content h2 { text-align: left; }
 .account-content p { line-height: 1.45; }
 .account-content [hidden] { display: none; }
@@ -86,7 +90,7 @@ body:is(.network-page, .self-profile-page) .tabbar {
 }
 
 .account-status:not(:empty) {
-    scroll-margin-top: 124px;
+    scroll-margin-top: 12px;
     padding: 10px 12px;
     border-radius: 8px;
     background: rgb(12 9 31 / 40%);
@@ -241,8 +245,6 @@ body:is(.network-page, .self-profile-page) .tabbar {
     gap: 16px;
     padding-inline: 13px;
 }
-
-.self-profile-content > h1 { text-align: center; }
 
 .self-profile-page .account-button-outline { border-color: var(--account-cream); }
 
@@ -427,6 +429,12 @@ body:is(.network-page, .self-profile-page) .tabbar {
 .profile-editor .attachment-remove { display: flex; gap: 8px; align-items: center; }
 .profile-editor .attachment-name { overflow-wrap: anywhere; }
 .profile-editor-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+@media (max-width: 319px) {
+    .network-grid,
+    .input-pair { grid-template-columns: minmax(0, 1fr); }
+    .network-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .self-profile-page,
