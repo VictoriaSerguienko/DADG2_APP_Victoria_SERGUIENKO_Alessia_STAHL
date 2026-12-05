@@ -12,6 +12,7 @@ const photo = profile.querySelector('.profile-photo');
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const refreshButton = profile.querySelector('.profile-refresh');
 const matchStatus = document.querySelector('.profile-match');
+const visualViewport = window.visualViewport;
 const emptyState = document.querySelector('.profile-empty');
 const restartButton = emptyState.querySelector('.profile-restart');
 const emptyTitle = emptyState.querySelector('h2');
@@ -123,6 +124,15 @@ function reloadProfiles() {
     displayProfile(nextAvailableProfile());
 }
 
+function positionMatch() {
+    if (!visualViewport || !matchStatus.textContent) return;
+
+    const { offsetLeft, offsetTop, width, height } = visualViewport;
+    matchStatus.style.setProperty('--match-center-x', `${offsetLeft + width / 2}px`);
+    matchStatus.style.setProperty('--match-center-y', `${offsetTop + height / 2}px`);
+    matchStatus.style.setProperty('--match-viewport-width', `${width}px`);
+}
+
 async function reactToProfile(reaction, direction = reaction === 'like' ? 1 : -1) {
     if (changingProfile || expanded || !activeProfile) return;
 
@@ -133,6 +143,7 @@ async function reactToProfile(reaction, direction = reaction === 'like' ? 1 : -1
     const moveFocus = profile.contains(document.activeElement);
     if (matched) {
         matchStatus.textContent = 'It’s a match!';
+        positionMatch();
         try {
             window.linkz.recordMatch(window.linkz.matchDetails(activeProfile));
         } catch {
@@ -316,4 +327,6 @@ profile.addEventListener('click', (event) => {
 
 window.addEventListener('pageshow', syncBookmark);
 window.addEventListener('storage', syncBookmark);
+visualViewport?.addEventListener('resize', positionMatch);
+visualViewport?.addEventListener('scroll', positionMatch);
 displayProfile(profiles[0]);

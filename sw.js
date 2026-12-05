@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `linkz:${scope.pathname}:`;
-const cacheName = `${cachePrefix}v7`;
+const cacheName = `${cachePrefix}v8`;
 const appFiles = [
     'index.html', 'explore.html', 'network.html', 'profile.html', 'home-swipeup.html',
     'style.css', 'style-home.css', 'style-explore.css', 'style-account.css', 'style-home-swipeup.css',
