@@ -226,17 +226,19 @@ body {
 .profile-match {
     position: fixed;
     z-index: 2;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    inset-block: calc(var(--home-top-padding) + var(--home-profile-gap)) var(--home-tabbar-height);
+    inset-inline: max(12px, var(--safe-left), var(--safe-right));
+    margin: auto;
+    inline-size: fit-content;
+    block-size: fit-content;
     padding: 20px 24px;
     border: 1px solid #FFFDEB;
     border-radius: 24px;
     background: var(--home-background);
     color: var(--home-heading-color);
-    font: 24px "Boldonse", sans-serif;
+    font: clamp(18px, 6vw, 24px) "Boldonse", sans-serif;
     text-align: center;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     pointer-events: none;
 }
 

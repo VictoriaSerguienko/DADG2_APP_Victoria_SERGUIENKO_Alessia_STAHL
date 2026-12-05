@@ -5,7 +5,7 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#EA4A1F",
+  "background_color": "#FFFDEB",
   "theme_color": "#FFFDEB",
   "icons": [
     { "src": "./LINKZ/LOGO/app_logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
